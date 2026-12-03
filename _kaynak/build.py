@@ -248,7 +248,7 @@ def hizmet_kartlari(sira=None, ilce=None):
     out = []
     for s in sira:
         _, b, k, ik, ac = HZ[s]
-        kf = foto("kart-" + s, b, "kart-foto", boyut="(max-width:640px) 100vw, 25vw")
+        kf = foto("kart-" + s, b, "kart-foto", boyut="(max-width:640px) 100vw, 25vw") or foto("hero-" + s, b, "kart-foto", boyut="(max-width:640px) 100vw, 25vw")
         out.append(f'<a class="kart{" kart-fotolu" if kf else ""}" href="/{s}/">{kf}{ikon(ik, "kart-ik")}<h3>{escape(b)}{(" — " + escape(ilce)) if ilce else ""}</h3><p>{escape(ac)}</p><span class="devam">Ayrıntılar →</span></a>')
     return '<div class="izgara kartlar">' + "".join(out) + "</div>"
 
