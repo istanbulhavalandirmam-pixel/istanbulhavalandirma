@@ -10,7 +10,7 @@ FIRMA = {
     "alan": "https://istanbulhavalandirma.com.tr",
     "tel_goster": "0539 229 03 58",
     "tel": "+905392290358",
-    "wa": "905392290358",  # WhatsApp aynı numara varsayıldı — teyit edilecek
+    "wa": "905392290358",  # WhatsApp aynı numara (kullanıcı teyitli 2026-12-03)
     "adres_satir": "Mehmet Akif Mah. Aşık Veysel Cad. Şair Ahmet Sk. No:7",
     "adres_ilce": "Küçükçekmece / İkitelli",
     "adres_il": "İstanbul",

@@ -18,4 +18,13 @@
     };
     f.addEventListener('input', hesap); hesap();
   }
+  document.querySelectorAll('.galeri-oge').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = document.createElement('div'); d.className = 'isik';
+      d.innerHTML = '<img alt="" src="' + a.getAttribute('href') + '">';
+      d.addEventListener('click', function () { d.remove(); });
+      document.body.appendChild(d);
+    });
+  });
 })();
