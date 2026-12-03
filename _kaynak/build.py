@@ -11,6 +11,7 @@ sys.path.insert(0, KAYNAK)
 from veri import FIRMA, HIZMETLER, PROFIL, ILCELER
 from metin import HIZMET_METIN, ANA_SSS
 from alt_metin import ALT_HIZMETLER, ALT_METIN, PROFIL_ALT
+from ek_metin import ILCE_EK, PROFIL_REHBER, HIZMET_EK, BOLGE_GIRIS
 
 BUGUN = date.today().isoformat()
 NOINDEX = False  # yayın öncesi test için True yapılabilir
@@ -328,6 +329,13 @@ def ana_sayfa():
                    "desc": "İstanbul havalandırma sistemleri: fabrika, restoran, otopark ve ofis havalandırması, baca-davlumbaz, klima, ısıtma-soğutma, izolasyon, sac kaplama. 0539 229 03 58",
                    "aktif": "ana", "sss": ANA_SSS, "govde_html": g, "oncelik": "1.0"})
 
+def rehber_bolum(slug, ad):
+    ek = HIZMET_EK.get(slug)
+    if not ek:
+        return ""
+    ic = "".join(f"<h2>{escape(b)}</h2><p>{escape(p)}</p>" for b, p in ek)
+    return f'<section class="bolum"><div class="kap metin-dar"><span class="etiket">{escape(ad)} rehberi</span>{ic}</div></section>'
+
 def hizmet_sayfasi(slug):
     _, b, k, ik, ac = HZ[slug]
     m = HIZMET_METIN[slug]
@@ -339,6 +347,7 @@ def hizmet_sayfasi(slug):
         li = "".join(f"<li>{ikon('kontrol')}<span>{x}</span></li>" for x in maddeler)
         bol += f'<div class="icerik-blok"><h2>{escape(bas)}</h2><ul class="tikli">{li}</ul></div>'
     g += f'<section class="bolum"><div class="kap iki-kolon genis">{bol}</div></section>'
+    g += rehber_bolum(slug, b)
     altlar = [h[0] for h in ALT_HIZMETLER if h[5] == slug]
     if altlar:
         g += f'<section class="bolum gri"><div class="kap"><div class="bolum-bas"><span class="etiket">{escape(k)} çözümleri</span><h2>{escape(b)} kapsamındaki işler</h2></div>{alt_kartlari(altlar)}</div></section>'
@@ -369,6 +378,12 @@ def ilce_sayfasi(il):
 <p>{escape(notu)}</p>
 <p>Bu tür mekânlarda öne çıkan iş genellikle <strong>{escape(ilk)}</strong> oluyor; yine de keşifte mekânın tamamına bakıp havalandırma, klima ve baca işlerini birbirini bozmayacak şekilde birlikte planlıyoruz.</p></div>
 <div class="kutu"><h3>{ikon("konum")} Hizmet verdiğimiz bazı mahalleler</h3><ul class="mahalle">{mah_html}</ul><p class="kucuk">Listede olmayan mahalleler dahil {escape(a)} ilçesinin tamamına gidiyoruz.</p></div></div></section>'''
+    rb, rp, rl = PROFIL_REHBER[prof]
+    ek = ILCE_EK.get(s, "")
+    rli = "".join(f"<li>{ikon('kontrol')}<span>{escape(x)}</span></li>" for x in rl)
+    g += f'''<section class="bolum"><div class="kap iki-kolon"><div><span class="etiket">{escape(a)} bölge rehberi</span><h2>{escape(de)} {escape(rb)}</h2>
+<p>{escape(ek)}</p><p>{escape(rp)}</p></div>
+<div class="kutu"><h3>{escape(a)} keşfinde kontrol ettiklerimiz</h3><ul class="tikli">{rli}</ul></div></div></section>'''
     g += f'''<section class="bolum gri"><div class="kap"><div class="bolum-bas"><span class="etiket">{escape(a)} hizmetleri</span><h2>{escape(de)} yaptığımız işler</h2></div>{hizmet_kartlari(sira, a)}
 <h3 class="ara-bas">{escape(a)} için öne çıkan çözümler</h3>{alt_kartlari(PROFIL_ALT[prof])}</div></section>'''
     ilce_is = galeri_fotolari("ilce-" + s + "-")
@@ -379,6 +394,8 @@ def ilce_sayfasi(il):
         (f"{de} havalandırma keşfi için ne yapmalıyım?", f"{FIRMA['tel_goster']} numarasını arayabilir ya da WhatsApp'tan yazabilirsiniz. Adresinizi ve işin ne olduğunu kısaca anlatmanız, mümkünse mekânın birkaç fotoğrafını göndermeniz yeterli; keşif gününü birlikte planlarız."),
         (f"{de} hangi mekânlarda çalışıyorsunuz?", f"{a} genelinde {mekan} başta olmak üzere konut, işyeri ve sanayi tesislerinde havalandırma, baca-davlumbaz, klima ve sac kanal işleri yapıyoruz."),
         (f"{a} havalandırma fiyatları neye göre değişiyor?", "Kanal metrajı ve kesiti, galvaniz ya da paslanmaz sac seçimi, fan kapasitesi, izolasyon ihtiyacı ve montaj yüksekliği fiyatı belirler. Net fiyatı yerinde keşif ve ölçüden sonra veriyoruz."),
+        (f"{', '.join(mah[:3])} gibi mahallelere de geliyor musunuz?", f"Evet. {', '.join(mah)} başta olmak üzere {a} ilçesinin tüm mahallelerinde keşif ve montaj yapıyoruz. Adresinizi iletmeniz yeterli."),
+        (f"{a} keşfinde nelere bakıyorsunuz?", f"Mekânın hacmi, kullanım şekli, mevcut baca ve kanal güzergâhı, dış ünite ve fan için uygun yerler ile elektrik altyapısına bakıyoruz. {rp.split('. ')[0]}."),
         (f"{a} dışındaki ilçelere de geliyor musunuz?", "Evet. Atölyemiz Küçükçekmece İkitelli'de; Avrupa ve Anadolu yakasındaki 39 ilçenin tamamında hizmet veriyoruz."),
     ]
     komsu = "".join(f'<a href="{ilce_url(x[0])}">{escape(x[1])} havalandırma</a>' for x in ILCELER if x[3] == yaka and x[0] != s)
@@ -403,6 +420,7 @@ def alt_sayfa(slug):
         li = "".join(f"<li>{ikon('kontrol')}<span>{x}</span></li>" for x in maddeler)
         bol += f'<div class="icerik-blok"><h2>{escape(bas)}</h2><ul class="tikli">{li}</ul></div>'
     g += f'<section class="bolum"><div class="kap iki-kolon genis">{bol}</div></section>'
+    g += rehber_bolum(slug, b)
     gal = galeri_fotolari(slug + "-")
     if gal:
         g += f'<section class="bolum"><div class="kap">{galeri_html(gal, lambda x: b + " uygulaması")}</div></section>'
@@ -443,7 +461,8 @@ def islerimiz_sayfasi(isler):
 def bolgeler_sayfasi():
     g = f'''<section class="sayfa-bas"><div class="kap"><span class="etiket">Hizmet bölgeleri</span><h1>İstanbul'da hizmet verdiğimiz ilçeler</h1>
 <p>Avrupa ve Anadolu yakasındaki 39 ilçenin tamamında havalandırma, baca-davlumbaz, klima ve sac kanal işleri yapıyoruz. Atölyemiz Küçükçekmece İkitelli'de.</p></div></section>
-<section class="bolum"><div class="kap">{bolge_listesi()}</div></section>''' + cta_bant()
+<section class="bolum"><div class="kap">{bolge_listesi()}</div></section>
+<section class="bolum gri"><div class="kap metin-dar">{"".join(f"<h2>{escape(b)}</h2><p>{escape(p)}</p>" for b, p in BOLGE_GIRIS)}</div></section>''' + cta_bant()
     return sablon({"path": "/hizmet-bolgeleri/", "title": "Hizmet Bölgeleri | İstanbul 39 İlçe Havalandırma | Bin-Kar",
                    "desc": "Bin-Kar Havalandırma İstanbul'un Avrupa ve Anadolu yakasındaki 39 ilçede havalandırma, baca, klima ve sac kanal hizmeti veriyor.",
                    "aktif": "bolge", "yol": [("Hizmet bölgeleri", None)], "govde_html": g})

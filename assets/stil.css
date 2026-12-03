@@ -163,3 +163,7 @@ p{margin:0 0 1em}.kap{width:min(1180px,100% - 40px);margin-inline:auto}.kap.dar{
 @media (min-width:981px) and (max-width:1180px){.ust-ara{margin-left:auto}.menu-ac{margin-left:4px}}
 @media (max-width:980px){.ust-ara{display:none}}
 @media (max-width:640px){.menu{inset:106px 0 auto 0;max-height:calc(100vh - 106px)}}
+.metin-dar{max-width:820px}
+.metin-dar h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:1.6em 0 .5em}
+.metin-dar h2:first-of-type{margin-top:.4em}
+.metin-dar p{line-height:1.75;color:#3a4250}
