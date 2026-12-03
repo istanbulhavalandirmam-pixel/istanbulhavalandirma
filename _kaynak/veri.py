@@ -15,6 +15,10 @@ FIRMA = {
     "adres_ilce": "Küçükçekmece / İkitelli",
     "adres_il": "İstanbul",
     "gtm": "",  # GTM kimliği gelince yazılacak
+    "ga4": "",  # GA4 ölçüm kimliği (G-...)
+    "aw": "AW-18610988724",  # Google Ads 265-754-9294
+    "aw_tel": "hRNmCMWtssQdELTNtKpF",  # Telefon tıklama
+    "aw_wa": "qD6PCMitssQdELTNtKpF",  # WhatsApp tıklama
 }
 
 # slug, başlık, kısa ad, ikon, kart açıklaması

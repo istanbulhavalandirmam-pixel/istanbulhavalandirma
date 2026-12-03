@@ -166,6 +166,14 @@ def sablon(c):
     if FIRMA["gtm"]:
         gtm = f'''<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)}})(window,document,'script','dataLayer','{FIRMA["gtm"]}');</script>'''
     robots = "noindex,nofollow" if NOINDEX else "index,follow,max-image-preview:large"
+    ids = [x for x in (FIRMA.get("aw"), FIRMA.get("ga4")) if x]
+    if ids:
+        cfg = "".join(f"gtag('config','{x}');" for x in ids)
+        gtm += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
+                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}"
+                "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),t=null;"
+                "if(h.indexOf('tel:')==0)t=['" + FIRMA["aw_tel"] + "','telefon_tiklama'];else if(h.indexOf('wa.me/')>-1)t=['" + FIRMA["aw_wa"] + "','whatsapp_tiklama'];if(!t)return;"
+                "gtag('event','conversion',{send_to:'" + FIRMA["aw"] + "/'+t[0],value:1,currency:'TRY'});gtag('event',t[1],{link_url:h});},true);</script>")
     wa = wa_link(c.get("wa_metin", "Merhaba, havalandırma için bilgi ve keşif randevusu almak istiyorum."))
     return f'''<!doctype html>
 <html lang="tr"><head>
